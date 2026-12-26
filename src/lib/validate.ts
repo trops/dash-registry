@@ -10,6 +10,7 @@ const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z-]+)?$/;
 const PASCAL_CASE = /^[A-Z][a-zA-Z0-9]+$/;
 
 import { VALID_TAGS } from "@/lib/tags";
+import { connectionErrors } from "@/lib/connectionRules";
 import { remixFieldErrors } from "@/lib/remixRules";
 
 const VALID_CATEGORIES = [
@@ -75,6 +76,8 @@ interface Manifest {
   flow?: unknown;
   // check packages (DASH-106): a display summary of the check.json in the zip.
   check?: unknown;
+  // connection packages: how to start or reach it, and what it asks for.
+  connection?: unknown;
   // teams (DASH-106): the check packages their checks use.
   checkPackages?: unknown;
   // dashboards: the flows they need, by version range.
@@ -363,6 +366,8 @@ export function validateManifest(manifest: Manifest): ValidationResult {
     validateFlowSummary(manifest.flow, errors);
   } else if (manifest.type === "check") {
     validateCheckSummary(manifest.check, errors);
+  } else if (manifest.type === "connection") {
+    errors.push(...connectionErrors(manifest.connection));
   } else if (manifest.type === "bot-team") {
     validateTeamSummary(manifest.team, errors);
     validateCheckPackages(manifest.checkPackages, errors);

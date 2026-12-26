@@ -408,6 +408,9 @@ export async function POST(request: NextRequest) {
     if (manifest.type === "check" && manifest.check) {
       packageRecord.check = manifest.check;
     }
+    if (manifest.type === "connection" && manifest.connection) {
+      packageRecord.connection = manifest.connection;
+    }
     if (manifest.type === "bot-team" && Array.isArray(manifest.checkPackages)) {
       packageRecord.checkPackages = manifest.checkPackages;
     }
@@ -444,6 +447,9 @@ export async function POST(request: NextRequest) {
     }
     if (manifest.type === "check" && manifest.check) {
       versionRecord.check = manifest.check;
+    }
+    if (manifest.type === "connection" && manifest.connection) {
+      versionRecord.connection = manifest.connection;
     }
     if (manifest.type === "bot-team" && Array.isArray(manifest.checkPackages)) {
       versionRecord.checkPackages = manifest.checkPackages;
