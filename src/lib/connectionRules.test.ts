@@ -58,9 +58,13 @@ describe("connectionErrors", () => {
       expect(url({ url: `https://${host}/mcp` })).toMatch(/one computer/);
     }
     expect(url({ url: "http://mcp.acme.com" })).toMatch(/https/);
-    expect(
-      url({ url: "https://{{host}}/mcp" }, [{ key: "host", label: "Host" }]),
-    ).toMatch(/name its host/);
+  });
+
+  it("takes each person's own server's address as a field", () => {
+    const fields = [{ key: "url", label: "Address" }];
+    expect(url({ url: "{{url}}/mcp" }, fields)).toBe("");
+    expect(url({ url: "https://{{url}}/mcp" }, fields)).toBe("");
+    expect(url({ url: "{{other}}/mcp" }, fields)).not.toBe("");
   });
 
   it("refuses values where a field belongs", () => {

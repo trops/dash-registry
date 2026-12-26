@@ -46,15 +46,15 @@ function urlProblem(value: unknown): string | null {
   if (!text(value, 500)) return "is required";
   let url: URL;
   try {
-    url = new URL(value.replace(FIELD_USE, "x"));
+    // "{{url}}/mcp": each person's own server, its address asked for.
+    url = new URL(
+      value.replace(/^\{\{[^{}]+\}\}/, "https://x").replace(FIELD_USE, "x"),
+    );
   } catch {
     return "must be a web address";
   }
   if (url.protocol !== "https:") return "must start with https://";
   if (url.username || url.password) return "can't hold a user name or password";
-  if (/^https:\/\/[^/?#]*\{\{/i.test(value)) {
-    return "must name its host, not ask for it";
-  }
   if (isLocalHost(url.hostname)) return "is only reachable on one computer";
   return null;
 }
