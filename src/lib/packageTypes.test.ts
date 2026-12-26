@@ -17,6 +17,7 @@ describe("package types", () => {
       "Teams",
       "Flows",
       "Checks",
+      "Connections",
     ]);
     expect(TYPE_FILTERS.find((f) => f.label === "Teams")?.value).toBe(
       "bot-team",
@@ -130,6 +131,15 @@ describe("dashboards with bots (US-027)", () => {
       }),
     ).toBe("3 steps · 2 bots");
   });
+});
+
+it("a connection's label and its tools", () => {
+  const server = { kind: "url" as const, url: "https://mcp.acme.com" };
+  expect(typeLabel("connection")).toBe("Connection");
+  expect(
+    countLabel({ type: "connection", connection: { server, tools: ["a"] } }),
+  ).toBe("1 tool");
+  expect(countLabel({ type: "connection" })).toBe("");
 });
 
 describe("check packages (DASH-106)", () => {

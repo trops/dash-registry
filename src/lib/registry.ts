@@ -4,6 +4,7 @@
  * only — the static `registry-index.json` fallback was removed once all
  * packages were migrated to DynamoDB.
  */
+import type { ConnectionSummary } from "@/lib/connectionRules";
 
 /** A check package's summary (DASH-106): what the card and page show. */
 export interface CheckSummary {
@@ -90,6 +91,8 @@ export interface Package {
   flows?: FlowDependency[];
   /** check packages (DASH-106): the check's kind, inputs and needs. */
   check?: CheckSummary;
+  /** connection packages: how to reach it, its fields and tools. */
+  connection?: ConnectionSummary;
   /** teams (DASH-106): the check packages its checks use ("@scope/name"). */
   checkPackages?: string[];
   theme?: {

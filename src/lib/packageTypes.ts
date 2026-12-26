@@ -4,6 +4,7 @@
  * (bot-factory US-026, bot-teams TEAM-006) sit beside widgets, dashboards
  * and themes.
  */
+import type { ConnectionSummary } from "@/lib/connectionRules";
 import type { CheckSummary, FlowSummary, TeamSummary } from "@/lib/registry";
 
 export const TYPE_FILTERS: Array<{ label: string; value: string | null }> = [
@@ -15,6 +16,7 @@ export const TYPE_FILTERS: Array<{ label: string; value: string | null }> = [
   { label: "Teams", value: "bot-team" },
   { label: "Flows", value: "flow" },
   { label: "Checks", value: "check" },
+  { label: "Connections", value: "connection" },
 ];
 
 const TYPE_LABELS: Record<string, string> = {
@@ -25,6 +27,7 @@ const TYPE_LABELS: Record<string, string> = {
   "bot-team": "Team",
   flow: "Flow",
   check: "Check",
+  connection: "Connection",
 };
 
 export function typeLabel(type?: string): string {
@@ -38,6 +41,7 @@ interface CountablePackage {
   team?: TeamSummary;
   flow?: FlowSummary;
   check?: CheckSummary;
+  connection?: ConnectionSummary;
 }
 
 /** The card's count line: "3 bots", "uses gmail", "2 widgets", … */
@@ -55,6 +59,10 @@ export function countLabel(pkg: CountablePackage): string {
         ? `runs ${(c.needs?.commands || []).join(", ")}`
         : "";
     return needs ? `${kind} · ${needs}` : kind;
+  }
+  if (type === "connection") {
+    const n = (pkg.connection?.tools || []).length;
+    return n ? `${n} tool${n !== 1 ? "s" : ""}` : "";
   }
   if (type === "flow") {
     const steps = (pkg.flow?.steps || []).length;

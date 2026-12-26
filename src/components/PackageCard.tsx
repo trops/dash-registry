@@ -35,6 +35,7 @@ const TYPE_BADGE_STYLES: Record<string, string> = {
   "bot-team": "bg-cyan-500/10 border-cyan-500/30 text-cyan-400",
   flow: "bg-violet-500/10 border-violet-500/30 text-violet-400",
   check: "bg-lime-500/10 border-lime-500/30 text-lime-400",
+  connection: "bg-sky-500/10 border-sky-500/30 text-sky-400",
 };
 
 // Card icons for packages that have no widget icon.
@@ -44,6 +45,7 @@ const TYPE_ICONS: Record<string, string> = {
   "bot-team": "\uD83D\uDC65",
   flow: "\uD83D\uDD00",
   check: "\u2705",
+  connection: "\u{1F50C}",
 };
 
 export function PackageCard({ pkg }: PackageCardProps) {

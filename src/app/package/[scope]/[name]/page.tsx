@@ -8,6 +8,7 @@ import { useAuth } from "@/components/AuthContext";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Package } from "@/lib/registry";
+import { runsText } from "@/lib/connectionRules";
 import { wiringText } from "@/lib/packageTypes";
 
 interface PackageVersion {
@@ -445,6 +446,37 @@ export default function PackageDetailPage({
                 >
                   {i.label || i.name}{" "}
                   <span className="text-dash-muted">({i.name})</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* A connection package: what it runs, asks for and can do */}
+      {pkg.type === "connection" && pkg.connection && (
+        <div className="mb-8">
+          <h2 className="text-lg font-semibold text-white mb-4">
+            The connection
+          </h2>
+          <p className="text-sm text-dash-muted mb-3">
+            {pkg.connection.server.kind === "url" ? "Connects to: " : "Runs: "}
+            <code className="text-white">{runsText(pkg.connection)}</code>
+          </p>
+          {pkg.connection.fields && pkg.connection.fields.length > 0 && (
+            <p className="text-sm text-dash-muted mb-3">
+              Asks you for:{" "}
+              {pkg.connection.fields.map((f) => f.label).join(", ")}
+            </p>
+          )}
+          {pkg.connection.tools && pkg.connection.tools.length > 0 && (
+            <ul className="space-y-2">
+              {pkg.connection.tools.map((t) => (
+                <li
+                  key={t}
+                  className="p-3 rounded-lg bg-dash-surface border border-dash-border text-sm text-white"
+                >
+                  {t}
                 </li>
               ))}
             </ul>
